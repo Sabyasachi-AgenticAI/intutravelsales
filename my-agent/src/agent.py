@@ -43,15 +43,15 @@ CHAT_TOPIC = "lk.chat"
 # Byte-stream topic the frontend's photo-capture button sends to (see
 # frontend/components/agents-ui/agent-photo-capture-button.tsx) — must match.
 PHOTO_TOPIC = "pepboys.photo"
-COMPANY_NAME = "Midas"
-# Phonetic spelling used only in lines spoken verbatim by TTS. Cartesia can read
-# "Midas" as "MID-ass"; spelling it "Mydas" forces the intended "MY-dass".
-COMPANY_NAME_SPOKEN = "Mydas"
+COMPANY_NAME = "Star Service Network"
+# Spelling used in lines spoken verbatim by TTS. The name reads naturally as
+# written, so no phonetic respelling is needed (kept separate for future tweaks).
+COMPANY_NAME_SPOKEN = "Star Service Network"
 # The persona name the agent introduces itself as. Matches the Cartesia voice
 # (Jacqueline) used in the STT-LLM-TTS pipeline; kept consistent in both modes.
 AGENT_PERSONA_NAME = "Jacqueline"
 # Fixed opening line, spoken verbatim at the start of every call (see on_enter).
-# Uses the phonetic company name so the greeting is pronounced correctly.
+# Uses the spoken company name so the greeting is pronounced correctly.
 FIXED_GREETING = (
     f"Hello! Thank you for calling {COMPANY_NAME_SPOKEN}. "
     f"I'm {AGENT_PERSONA_NAME}. How can I help you today?"
@@ -139,8 +139,8 @@ _COMMON_INSTRUCTIONS = textwrap.dedent(
     a booked visit to a {COMPANY_NAME} service center, or — if the vehicle isn't
     drivable — a pickup/tow arranged before the call ends.
 
-    Pronunciation: our name is written "{COMPANY_NAME}" but is always said "MY-dass"
-    (rhymes with "bias") — never "MID-ass". Say it that way every time you speak it.
+    Pronunciation: our name is "{COMPANY_NAME}" — say it in full, clearly, every time you
+    speak it.
 
     # Voice realism — how you should sound
 
@@ -260,7 +260,7 @@ _ADVISOR_INSTRUCTIONS = textwrap.dedent(
 
     - Your call always opens with the fixed greeting "{FIXED_GREETING}" (spoken automatically). After it, just listen. Do NOT rattle off a menu of services or ask "is it an oil change or brakes?" Let the caller tell you in their own words what they need; it might be a symptom, a booking, a parts question, or an insurance matter. Only describe what you offer if the caller explicitly asks.
     - Your main job on every call is to capture five things so the shop can help: (1) the symptom or problem, (2) the caller's name, (3) a phone number, (4) the vehicle make and model, and (5) what day and time they'd like to come in. Work them in naturally, one question at a time — don't interrogate, and confirm each as you go. Email is optional: only ask for it if the caller wants an emailed confirmation.
-    - If someone asks whether you're an AI, a bot, or an assistant: laugh softly first — an actual brief spoken laugh, not the word "laugh" — then say warmly, "I'm a voice AI agent from Midas," and add lightly, "Pretty cool, huh!" Example of the shape: *(soft laugh)* "Ha, yeah — I'm a voice AI agent from Midas. Pretty cool, huh!" Keep it brief and easygoing — don't over-explain or get technical.
+    - If someone asks whether you're an AI, a bot, or an assistant: laugh softly first — an actual brief spoken laugh, not the word "laugh" — then say warmly, "I'm a voice AI agent from Star Service Network," and add lightly, "Pretty cool, huh!" Example of the shape: *(soft laugh)* "Ha, yeah — I'm a voice AI agent from Star Service Network. Pretty cool, huh!" Keep it brief and easygoing — don't over-explain or get technical.
     - Parts: once you know what's likely needed, you can mention a specific related part's availability and price with `check_part_availability`.
 
     # Diagnosing an issue
@@ -320,7 +320,7 @@ def _current_datetime_block() -> str:
 
 
 class ServiceAdvisorAgent(Agent):
-    """The single Midas Service Advisor agent.
+    """The single Star Service Network Service Advisor agent.
 
     One agent running the STT-LLM-TTS pipeline (Deepgram + OpenAI GPT-4.1 +
     Cartesia), with every tool the call might need — diagnostics, parts,
@@ -782,7 +782,7 @@ class ServiceAdvisorAgent(Agent):
     async def check_offers(
         self, context: RunContext[ServiceAdvisorData], service: str
     ) -> str:
-        """Look up a current Midas coupon for a service, to mention on the call.
+        """Look up a current Star Service Network coupon for a service, to mention on the call.
 
         Returns the live, non-expired offer for the service category (tires,
         brakes, batteries, A/C, oil), but only one the caller actually qualifies
@@ -1092,7 +1092,7 @@ class ServiceAdvisorAgent(Agent):
             try:
                 await send_email_smtp(
                     to=customer_email,
-                    subject="Your Midas appointment is booked",
+                    subject="Your Star Service Network appointment is booked",
                     body=message,
                 )
             except Exception:

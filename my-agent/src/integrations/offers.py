@@ -1,4 +1,4 @@
-"""Current Midas coupons, read live from the Supabase `offers` catalog.
+"""Current Star Service Network coupons, read live from the Supabase `offers` catalog.
 
 The agent mentions a relevant coupon during a booking; the frontend renders the
 same rows. Keeping the catalog in the database (not code) means promos can be

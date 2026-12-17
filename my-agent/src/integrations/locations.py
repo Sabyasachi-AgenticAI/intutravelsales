@@ -8,7 +8,7 @@ class Location:
     address: str
 
 
-# The demo runs a single fixed Midas service center. `name` is what the
+# The demo runs a single fixed Star Service Network service center. `name` is what the
 # caller can say; `address` is the full mailing address for the Maps link and
 # for the advisor to read back on a booking.
 LOCATIONS: list[Location] = [

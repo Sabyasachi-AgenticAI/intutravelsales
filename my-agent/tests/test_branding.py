@@ -1,26 +1,27 @@
-"""Branding: the demo is Midas-branded, and the spoken greeting is phonetic.
+"""Branding: the agent is Star Service Network-branded.
 
-The company was rebranded from Pep Boys to Midas. Written/display text uses the
-proper spelling "Midas"; lines spoken verbatim by TTS use the phonetic "Mydas"
-so Cartesia pronounces it "MY-dass" rather than "MID-ass".
+Written/display text and lines spoken verbatim by TTS both use the full name
+"Star Service Network" (it needs no phonetic respelling).
 """
 
 import agent
 from agent import ServiceAdvisorAgent
 
 
-def test_company_name_is_midas() -> None:
-    assert agent.COMPANY_NAME == "Midas"
+def test_company_name_is_star_service_network() -> None:
+    assert agent.COMPANY_NAME == "Star Service Network"
 
 
-def test_greeting_thanks_caller_for_calling_midas_phonetically() -> None:
-    # Spoken verbatim by session.say(), so it must use the phonetic spelling.
-    assert "Thank you for calling Mydas" in agent.FIXED_GREETING
-    assert "Pep Boys" not in agent.FIXED_GREETING
+def test_greeting_thanks_caller_for_calling_star_service_network() -> None:
+    assert "Thank you for calling Star Service Network" in agent.FIXED_GREETING
+    assert "Midas" not in agent.FIXED_GREETING
+    assert "Mydas" not in agent.FIXED_GREETING
 
 
-def test_no_pep_boys_left_in_agent_instructions() -> None:
+def test_no_old_brands_left_in_agent_instructions() -> None:
     text = ServiceAdvisorAgent().instructions
     assert "pep boys" not in text.lower()
-    # The Midas brand should be present in the persona instructions.
-    assert "Midas" in text
+    assert "midas" not in text.lower()
+    assert "mydas" not in text.lower()
+    # The new brand should be present in the persona instructions.
+    assert "Star Service Network" in text
