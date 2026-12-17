@@ -9,6 +9,9 @@
  *           data-endpoint="https://YOUR-HOST/api/embed-token"
  *           data-accent="#7C3AED" async></script>
  *
+ * Optional: data-button="false" hides the floating button, and
+ * data-trigger="a[href*='#demo']" makes matching links/buttons start the call.
+ *
  * Everything renders inside a Shadow DOM, so the host page's CSS cannot break
  * it and it cannot break the host page. No secrets live in this file: it only
  * asks the token endpoint for a short-lived, single-room join token.
@@ -26,6 +29,8 @@ const DEFAULTS = {
   position: 'bottom-right', // bottom-right | bottom-left
   theme: 'dark', // dark | light | auto
   open: false, // open the panel on page load
+  button: true, // show the floating launcher button (false = only your own buttons start calls)
+  trigger: '', // CSS selector; clicking a matching element starts the call immediately
   zIndex: 2147483000,
   metadata: null, // optional object forwarded to the token endpoint
 };
@@ -80,6 +85,8 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .fab:hover { transform: translateY(-2px); }
+.root.nofab .fab { display: none; }
+.root.nofab .panel { bottom: 0; }
 .fab .dot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: ping 2s infinite; }
 .root.incall .fab .dot { background: #f87171; }
 @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
@@ -151,6 +158,8 @@ function readScriptConfig() {
     if (d[key]) cfg[key] = d[key];
   }
   if (d.open) cfg.open = d.open === 'true';
+  if (d.button) cfg.button = d.button !== 'false';
+  if (d.trigger) cfg.trigger = d.trigger;
   if (d.zIndex) cfg.zIndex = Number(d.zIndex) || DEFAULTS.zIndex;
   if (d.metadata) {
     try {
@@ -181,6 +190,7 @@ class VoiceWidget {
     this.segments = new Map();
     this.audioEls = new Set();
     this.build();
+    this.bindTriggers();
     if (this.cfg.open) this.open();
   }
 
@@ -193,7 +203,7 @@ class VoiceWidget {
     const side = c.position === 'bottom-left' ? 'left' : 'right';
     this.shadow.innerHTML = `
       <style>${CSS}</style>
-      <div class="root ${side} ${c.theme}" part="root">
+      <div class="root ${side} ${c.theme}${c.button ? '' : ' nofab'}" part="root">
         <section class="panel" role="dialog" aria-label="${esc(c.title)}" aria-modal="false">
           <div class="head">
             <div class="t"><div class="title">${esc(c.title)}</div><div class="sub">${esc(c.subtitle)}</div></div>
@@ -460,7 +470,24 @@ class VoiceWidget {
     this.raf = requestAnimationFrame(tick);
   }
 
+  // Any element matching data-trigger starts the call right where the visitor
+  // clicked, instead of following its link.
+  bindTriggers() {
+    const sel = this.cfg.trigger;
+    if (!sel) return;
+    this.onTriggerClick = (e) => {
+      const el = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (!el || this.host.contains(el)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (this.state === 'idle') this.start();
+      else this.open();
+    };
+    document.addEventListener('click', this.onTriggerClick, true);
+  }
+
   destroy() {
+    if (this.onTriggerClick) document.removeEventListener('click', this.onTriggerClick, true);
     window.removeEventListener('pagehide', this.onPageHide);
     this.teardown().finally(() => this.host.remove());
   }
