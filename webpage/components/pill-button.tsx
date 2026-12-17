@@ -5,7 +5,7 @@ type Variant = 'primary' | 'ghost' | 'outline';
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)] text-white shadow-[0_10px_28px_-8px_rgba(236,72,153,0.55)] hover:shadow-[0_14px_32px_-8px_rgba(236,72,153,0.7)]',
+    'bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)] text-white! shadow-[0_10px_28px_-8px_rgba(236,72,153,0.55)] hover:shadow-[0_14px_32px_-8px_rgba(236,72,153,0.7)]',
   ghost: 'border border-[var(--line-strong)] text-[var(--ink)] hover:bg-[var(--surface-hover)]',
   outline: 'border border-[var(--line-strong)] text-[var(--ink)] hover:bg-[var(--surface-hover)]',
 };

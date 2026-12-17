@@ -48,24 +48,24 @@ const FEATURES = [
 
 export function Capabilities() {
   return (
-    <section id="product" className="py-24 md:py-28">
+    <section id="product" className="py-16 sm:py-20 lg:py-28">
       <Container>
-        <Reveal className="max-w-[640px]">
+        <Reveal className="max-w-[860px]">
           <div className="eyebrow">The Product</div>
-          <h2 className="mt-4 text-[2rem] font-extrabold tracking-tight text-[var(--ink)] sm:text-[2.5rem]">
+          <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.08] font-extrabold tracking-tight text-[var(--ink)]">
             Smarter than voicemail. Faster than your front desk.
           </h2>
-          <p className="mt-4 text-[16px] text-[var(--ink-dim)]">
+          <p className="mt-4 text-[16px] text-[var(--ink-dim)] lg:text-[18px]">
             intuService is grounded in real vehicle and service knowledge — not a script tree. It
             answers the way a good service advisor would, on every single call.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:gap-5 xl:grid-cols-3">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 60}>
               <div
-                className="h-full rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface)] p-7 transition-colors hover:border-[var(--line-strong)] hover:bg-[var(--surface-hover)]"
+                className="h-full rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface)] p-6 transition-colors lg:p-8 hover:border-[var(--line-strong)] hover:bg-[var(--surface-hover)]"
                 style={{ borderTopColor: f.c, borderTopWidth: '2.5px' }}
               >
                 <span
@@ -74,8 +74,8 @@ export function Capabilities() {
                 >
                   {f.tag}
                 </span>
-                <h3 className="mt-4 text-[17px] font-bold text-[var(--ink)]">{f.title}</h3>
-                <p className="mt-2.5 text-[14px] text-[var(--ink-dim)]">{f.body}</p>
+                <h3 className="mt-4 text-[17px] font-bold lg:text-[20px] text-[var(--ink)]">{f.title}</h3>
+                <p className="mt-2.5 text-[14px] text-[var(--ink-dim)] lg:text-[15.5px]">{f.body}</p>
               </div>
             </Reveal>
           ))}

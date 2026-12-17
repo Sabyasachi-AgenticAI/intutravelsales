@@ -30,14 +30,14 @@ export function ScheduleShowcase() {
   const [selectedSlot, setSelectedSlot] = useState<number | null>(2);
 
   return (
-    <section className="py-24 md:py-28">
-      <Container className="grid items-center gap-14">
+    <section className="py-16 sm:py-20 lg:py-28">
+      <Container className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 xl:gap-24">
         <Reveal>
           <div className="eyebrow">Under the Hood</div>
-          <h2 className="mt-4 text-[2rem] font-extrabold tracking-tight text-[var(--ink)] sm:text-[2.5rem]">
+          <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.08] font-extrabold tracking-tight text-[var(--ink)]">
             It books into a real bay, not a guess.
           </h2>
-          <p className="mt-4 max-w-[440px] text-[16px] text-[var(--ink-dim)]">
+          <p className="mt-4 max-w-[560px] text-[16px] text-[var(--ink-dim)] lg:text-[18px]">
             Every slot intuService offers on a call is checked against the shop&apos;s live bay
             schedule first — so what it books is what actually shows up on the board your team
             works from.
@@ -59,7 +59,7 @@ export function ScheduleShowcase() {
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="mx-auto w-full max-w-[640px] overflow-hidden rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)]/90 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+          <div className="mx-auto w-full max-w-[640px] overflow-hidden lg:mr-0 lg:max-w-[780px] rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)]/90 shadow-[0_40px_90px_-30px_rgba(40,30,80,0.22)] backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-4">
               <span className="flex items-center gap-2.5 font-[family-name:var(--font-data)] text-[11.5px] tracking-wide text-[var(--ink-dim)] uppercase">
                 <span
@@ -176,7 +176,7 @@ export function ScheduleShowcase() {
                   </div>
                 </div>
 
-            <div className="border-t border-[var(--line)] bg-black/20 px-6 py-3 text-center font-[family-name:var(--font-data)] text-[11px] text-[var(--ink-faint)]">
+            <div className="border-t border-[var(--line)] bg-black/[0.03] px-6 py-3 text-center font-[family-name:var(--font-data)] text-[11px] text-[var(--ink-faint)]">
               Illustrative — the same board shape intuService books real appointments into.
             </div>
           </div>

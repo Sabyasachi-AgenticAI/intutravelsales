@@ -50,8 +50,8 @@ export function HeroTranscript() {
   const visible = TRANSCRIPT.slice(0, count);
 
   return (
-    <div className="w-full max-w-[400px] overflow-hidden rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)]/90 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] backdrop-blur-xl">
-      <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
+    <div className="w-full max-w-[440px] overflow-hidden rounded-[22px] border border-white/60 bg-white/88 shadow-[0_24px_60px_-18px_rgba(20,10,50,0.55)] backdrop-blur-xl lg:max-w-[460px]">
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-3.5">
         <span className="flex items-center gap-2.5 font-[family-name:var(--font-data)] text-[12px] tracking-wide text-[var(--ink-dim)] uppercase">
           <span
             className="inline-block h-2 w-2 rounded-full bg-[var(--good)]"
@@ -69,14 +69,14 @@ export function HeroTranscript() {
         </span>
       </div>
 
-      <div className="flex min-h-[262px] flex-col justify-end gap-2.5 px-5 py-5">
+      <div className="flex min-h-[215px] flex-col justify-end gap-2.5 px-5 py-4 sm:min-h-[235px] lg:min-h-[250px]">
         {visible.map((turn, i) => (
           <div
             key={i}
             className={`flex flex-col ${turn.who === 'agent' ? 'items-end' : 'items-start'}`}
           >
             <div
-              className={`max-w-[84%] rounded-[14px] px-3.5 py-2.5 text-[13px] leading-snug ${
+              className={`max-w-[86%] rounded-[16px] px-4 py-2.5 text-[13.5px] leading-snug sm:text-[14.5px] ${
                 turn.who === 'agent'
                   ? 'rounded-tr-[4px] bg-gradient-to-br from-[var(--violet)] to-[var(--magenta)] text-white'
                   : 'rounded-tl-[4px] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]'
@@ -96,7 +96,7 @@ export function HeroTranscript() {
         ))}
       </div>
 
-      <div className="flex justify-between border-t border-[var(--line)] bg-black/20 px-5 py-3 font-[family-name:var(--font-data)] text-[11px] text-[var(--ink-faint)]">
+      <div className="flex justify-between border-t border-[var(--line)] bg-black/[0.04] px-5 py-3 font-[family-name:var(--font-data)] text-[11px] text-[var(--ink-faint)]">
         <span>Alex Reed · 2019 Honda Civic</span>
         <span>0:41</span>
       </div>

@@ -98,11 +98,11 @@ export function Pricing() {
   }
 
   return (
-    <section id="pricing" className="py-24 md:py-28">
+    <section id="pricing" className="py-16 sm:py-20 lg:py-28">
       <Container>
-        <Reveal className="max-w-[640px]">
+        <Reveal className="max-w-[860px]">
           <div className="eyebrow">Pricing</div>
-          <h2 className="mt-4 text-[2rem] font-extrabold tracking-tight text-[var(--ink)] sm:text-[2.5rem]">
+          <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.08] font-extrabold tracking-tight text-[var(--ink)]">
             Call capacity that grows with your shop.
           </h2>
           <p className="mt-4 text-[16px] text-[var(--ink-dim)]">
@@ -127,7 +127,7 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 xl:grid-cols-4">
           {TIERS.map((t, i) => {
             const price =
               t.amount ?? `$${period === 'annual' && t.annual ? t.annual : t.monthly}`;

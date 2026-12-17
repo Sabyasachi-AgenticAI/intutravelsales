@@ -72,7 +72,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
           onClick={close}
         >
           <div
-            className="relative w-full max-w-[440px] rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)] p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+            className="relative w-full max-w-[440px] rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)] p-7 shadow-[0_30px_80px_-20px_rgba(40,30,80,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button

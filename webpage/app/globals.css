@@ -3,41 +3,44 @@
 /* intuService marketing site — a deliberately single, committed dark/
    atmospheric identity (like the Numa reference), not a light/dark toggle. */
 :root {
-  --ground: #0b0a12;
-  --ground-soft: #14101f;
-  --twilight-1: #241a3f;
-  --twilight-2: #120d22;
+  /* ElevenLabs-style light, editorial palette (clean off-white, near-black ink,
+     one violet→magenta accent). Names kept from the old dark theme so every
+     component keeps working; only the values changed. */
+  --ground: #fafaf8;
+  --ground-soft: #f2f1ee;
+  --twilight-1: #ece7fb;
+  --twilight-2: #f6f3ff;
 
-  --ink: #f4f2fb;
-  --ink-dim: #b9b3cc;
-  --ink-faint: #726c8c;
+  --ink: #0b0b12;
+  --ink-dim: #4b4b5a;
+  --ink-faint: #7a7a8a;
 
-  --violet: #7c3aed;
-  --violet-soft: #a78bfa;
-  --violet-bg: rgba(124, 58, 237, 0.16);
+  --violet: #6d28d9;
+  --violet-soft: #7c3aed;
+  --violet-bg: rgba(124, 58, 237, 0.10);
 
-  --amber: #ffb100;
-  --amber-soft: #ffcf66;
-  --amber-bg: rgba(255, 177, 0, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: #b45309;
+  --amber-bg: rgba(245, 158, 11, 0.14);
 
-  --magenta: #ec4899;
-  --magenta-soft: #f9a8d4;
-  --magenta-bg: rgba(236, 72, 153, 0.15);
+  --magenta: #db2777;
+  --magenta-soft: #be185d;
+  --magenta-bg: rgba(219, 39, 119, 0.10);
 
-  --teal: #22d3ee;
-  --teal-soft: #7dd3fc;
-  --teal-bg: rgba(34, 211, 238, 0.14);
+  --teal: #0891b2;
+  --teal-soft: #0e7490;
+  --teal-bg: rgba(8, 145, 178, 0.11);
 
-  --coral: #ff6b4a;
-  --coral-soft: #ff9478;
-  --coral-bg: rgba(255, 107, 74, 0.15);
+  --coral: #ea580c;
+  --coral-soft: #c2410c;
+  --coral-bg: rgba(234, 88, 12, 0.11);
 
-  --good: #34d399;
+  --good: #10b981;
 
-  --line: rgba(244, 242, 251, 0.1);
-  --line-strong: rgba(244, 242, 251, 0.2);
-  --surface: rgba(244, 242, 251, 0.045);
-  --surface-hover: rgba(244, 242, 251, 0.08);
+  --line: rgba(11, 11, 18, 0.10);
+  --line-strong: rgba(11, 11, 18, 0.18);
+  --surface: #ffffff;
+  --surface-hover: #f6f5f2;
 
   --radius: 20px;
   --radius-sm: 12px;
@@ -52,9 +55,10 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   background: var(--ground);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -65,7 +69,7 @@ body {
      their own background must stay transparent/semi-transparent for it to
      show through (see how-it-works.tsx, faq.tsx, footer.tsx). */
   background-color: var(--ground);
-  background-image: radial-gradient(circle, rgba(244, 242, 251, 0.09) 1.4px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(11, 11, 18, 0.07) 1.4px, transparent 1.5px);
   background-size: 26px 26px;
   color: var(--ink);
   font-family: var(--font-body);
@@ -90,14 +94,16 @@ a {
 }
 
 .eyebrow {
-  font-family: var(--font-data);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  background: linear-gradient(90deg, var(--teal-soft), var(--violet-soft));
+  /* Section label: big, bold, vivid gradient text — no box. */
+  font-family: var(--font-tagline);
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6d28d9 0%, #c026d3 55%, #ec4899 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-weight: 700;
   display: inline-flex;
   align-items: center;
 }
@@ -183,6 +189,19 @@ a {
   100% {
     opacity: 0;
     transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
   }
 }
 

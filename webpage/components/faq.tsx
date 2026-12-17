@@ -26,29 +26,29 @@ const FAQS = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="border-t border-[var(--line)] bg-[var(--ground-soft)]/60 py-24">
+    <section id="faq" className="border-t border-[var(--line)] bg-[var(--ground-soft)]/60 py-16 sm:py-20 lg:py-24">
       <Container>
-        <Reveal className="max-w-[640px]">
+        <Reveal className="max-w-[860px]">
           <div className="eyebrow">Questions</div>
-          <h2 className="mt-4 text-[2rem] font-extrabold tracking-tight text-[var(--ink)] sm:text-[2.5rem]">
+          <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.08] font-extrabold tracking-tight text-[var(--ink)]">
             Frequently asked
           </h2>
         </Reveal>
 
-        <Reveal delay={80} className="mt-10 max-w-[760px]">
+        <Reveal delay={80} className="mt-8 grid items-start gap-x-16 lg:mt-10 lg:grid-cols-2">
           {FAQS.map((f, i) => (
             <details
               key={f.q}
               open={i === 0}
               className="group border-b border-[var(--line)] py-5"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[15.5px] font-semibold text-[var(--ink)]">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[15.5px] font-semibold lg:text-[17px] text-[var(--ink)]">
                 {f.q}
                 <span className="ml-4 shrink-0 text-[20px] leading-none text-[var(--magenta)] transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-3.5 pr-8 text-[14px] text-[var(--ink-dim)]">{f.a}</p>
+              <p className="mt-3.5 pr-8 text-[14px] text-[var(--ink-dim)] lg:text-[15.5px]">{f.a}</p>
             </details>
           ))}
         </Reveal>

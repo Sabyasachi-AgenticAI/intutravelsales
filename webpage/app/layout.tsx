@@ -19,7 +19,7 @@ const mono = IBM_Plex_Mono({
 const tagline = Sora({
   variable: '--font-tagline',
   subsets: ['latin'],
-  weight: ['500', '600'],
+  weight: ['500', '600', '700', '800'],
 });
 
 // Numa's own "numa" logo turns out to be a custom hand-drawn vector

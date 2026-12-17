@@ -57,10 +57,10 @@ export function Footer() {
   const { open } = useDemoModal();
 
   return (
-    <footer className="bg-black/35 py-16 text-[var(--ink-faint)]">
+    <footer className="bg-black/[0.04] py-16 text-[var(--ink-faint)]">
       <Container>
-        <div className="grid gap-10 border-b border-[var(--line)] pb-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[var(--line)] pb-10 lg:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-x-10">
+          <div className="col-span-2 lg:col-span-1">
             <Wordmark className="text-[19px]" />
             <p className="mt-3.5 max-w-[260px] text-[13.5px]">
               Agentic AI Service Advisor for auto repair shops — part of the AI Operating System

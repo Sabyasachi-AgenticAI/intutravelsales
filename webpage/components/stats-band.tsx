@@ -9,24 +9,20 @@ const STATS = [
 
 export function StatsBand() {
   return (
-    <div className="border-b border-[var(--line)] bg-black/30">
-      <Container className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-sm)] bg-[var(--line)] md:grid-cols-4">
+    <div className="border-b border-[var(--line)] bg-black/[0.03]">
+      <Container>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-sm)] bg-[var(--line)] lg:grid-cols-4">
         {STATS.map((s) => (
-          <div key={s.label} className="bg-[var(--ground)] px-7 py-10">
-            <div className="text-[2.6rem] leading-none font-extrabold" style={{ color: s.c }}>
+          <div key={s.label} className="bg-[var(--ground)] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-14">
+            <div className="text-[clamp(2.1rem,3.6vw,3.6rem)] leading-none font-extrabold" style={{ color: s.c }}>
               {s.num}
             </div>
-            <div className="mt-2.5 max-w-[190px] text-[13.5px] text-[var(--ink-dim)]">
+            <div className="mt-2.5 max-w-[260px] text-[13px] sm:text-[14px] lg:text-[15px] text-[var(--ink-dim)]">
               {s.label}
             </div>
           </div>
         ))}
-      </Container>
-      <Container className="py-4">
-        <p className="font-[family-name:var(--font-data)] text-[11.5px] text-[var(--ink-faint)]">
-          Industry figures on missed-call behavior, cited for context — not intuService-specific
-          results.
-        </p>
+        </div>
       </Container>
     </div>
   );

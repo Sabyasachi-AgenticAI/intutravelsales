@@ -85,7 +85,7 @@ function ConsentModal({ onAgree, onCancel }: { onAgree: () => void; onCancel: ()
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-[440px] rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)] p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+        className="w-full max-w-[440px] rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)] p-7 shadow-[0_30px_80px_-20px_rgba(40,30,80,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="eyebrow">Terms and conditions</div>
@@ -142,7 +142,7 @@ function StartAudioFallback() {
 
 function CardShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative w-full max-w-[400px] overflow-hidden rounded-[var(--radius)] border border-[var(--line-strong)] bg-[var(--ground-soft)]/90 px-8 pt-8 pb-7 text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+    <div className="relative w-full max-w-[440px] overflow-hidden rounded-[32px] border border-white/70 bg-white/85 px-7 pt-12 pb-9 text-center shadow-[0_40px_90px_-30px_rgba(60,30,120,0.35)] backdrop-blur-xl sm:px-10 lg:max-w-[500px] lg:pt-14 lg:pb-11">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -159,10 +159,10 @@ function CardShell({ children }: { children: React.ReactNode }) {
 function StatusPill({ statusLabel, isLive }: { statusLabel: string; isLive: boolean }) {
   return (
     <span
-      className="absolute top-5 right-5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-[family-name:var(--font-data)] text-[9.5px] tracking-[0.06em] uppercase"
+      className="absolute top-5 right-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-[family-name:var(--font-data)] text-[11px] tracking-[0.08em] uppercase"
       style={
         isLive
-          ? { color: '#cfe9d8', background: 'rgba(52,211,153,0.12)', borderColor: 'rgba(52,211,153,0.3)' }
+          ? { color: '#047857', background: 'rgba(16,185,129,0.12)', borderColor: 'rgba(16,185,129,0.35)' }
           : { color: 'var(--ink-dim)', background: 'var(--surface)', borderColor: 'var(--line)' }
       }
     >
@@ -188,7 +188,7 @@ function StatusPill({ statusLabel, isLive }: { statusLabel: string; isLive: bool
 // in our own dark, multi-hue palette rather than copied wholesale.
 function VoiceOrb({ isLive }: { isLive: boolean }) {
   return (
-    <div className="relative mx-auto flex h-[128px] w-[128px] items-center justify-center">
+    <div className="relative mx-auto flex h-[168px] w-[168px] items-center justify-center lg:h-[190px] lg:w-[190px]">
       <div
         className="absolute inset-0 rounded-full border-2 border-dashed"
         style={{ borderColor: 'var(--violet-soft)', opacity: 0.5, animation: 'spin 14s linear infinite' }}
@@ -198,12 +198,12 @@ function VoiceOrb({ isLive }: { isLive: boolean }) {
         className="absolute inset-3 rounded-full blur-lg"
         style={{ background: 'radial-gradient(circle, var(--violet-bg), transparent 70%)' }}
       />
-      <div className="relative flex h-[96px] w-[96px] items-center justify-center rounded-full border border-[var(--line-strong)] bg-gradient-to-br from-[var(--violet-bg)] to-[var(--magenta-bg)]">
-        <div className="flex h-[30px] items-end justify-center gap-[3px]">
+      <div className="relative flex h-[128px] w-[128px] items-center justify-center rounded-full border border-[var(--line-strong)] bg-gradient-to-br from-[var(--violet-bg)] to-[var(--magenta-bg)] lg:h-[146px] lg:w-[146px]">
+        <div className="flex h-[42px] items-end justify-center gap-[4px]">
           {EQ_BARS.slice(0, 7).map((bar, i) => (
             <span
               key={i}
-              className="w-[3.5px] rounded-full"
+              className="w-[5px] rounded-full"
               style={{
                 height: `${bar.h}%`,
                 background: bar.c,
@@ -229,8 +229,8 @@ function VoiceCardBody({ statusLabel, isLive }: { statusLabel: string; isLive: b
     <>
       <StatusPill statusLabel={statusLabel} isLive={isLive} />
       <VoiceOrb isLive={isLive} />
-      <div className="mt-5 text-[18px] font-bold text-[var(--ink)]">Jacqueline</div>
-      <div className="mt-0.5 font-[family-name:var(--font-data)] text-[10.5px] tracking-[0.06em] text-[var(--ink-faint)] uppercase">
+      <div className="mt-7 text-[26px] font-bold tracking-tight text-[var(--ink)] lg:text-[30px]">Jacqueline</div>
+      <div className="mt-1 font-[family-name:var(--font-data)] text-[12px] tracking-[0.1em] text-[var(--ink-faint)] uppercase">
         AI Service Advisor
       </div>
     </>
@@ -285,7 +285,7 @@ function CallControlBar({
       <button
         onClick={onToggleMic}
         aria-label={isMicrophoneEnabled ? 'Mute microphone' : 'Unmute microphone'}
-        className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-hover)]"
+        className="flex h-12 w-12 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-hover)]"
       >
         {isMicrophoneEnabled ? <Mic size={18} /> : <MicOff size={18} />}
       </button>
@@ -312,14 +312,14 @@ function VoiceDemoPoster({ onStart }: { onStart: () => void }) {
   return (
     <CardShell>
       <VoiceCardBody statusLabel="Available" isLive={false} />
-      <div className="mt-6">
+      <div className="mt-8">
         <button
           onClick={onStart}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)] py-3.5 text-[14.5px] font-semibold text-white shadow-[0_10px_28px_-8px_rgba(236,72,153,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(236,72,153,0.7)]"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--violet)] to-[var(--magenta)] py-4 text-[16px] font-semibold text-white shadow-[0_10px_28px_-8px_rgba(236,72,153,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(236,72,153,0.7)]"
         >
           Start a live call
         </button>
-        <p className="mt-3.5 text-center text-[12.5px] text-[var(--ink-faint)]">
+        <p className="mt-4 text-center text-[14px] text-[var(--ink-faint)]">
           Tap to talk — Jacqueline picks up instantly.
         </p>
       </div>
